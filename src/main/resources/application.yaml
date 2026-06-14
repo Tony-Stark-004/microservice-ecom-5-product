@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: product-service
+
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:configserver:http://localhost:8079
+
+# --- Profile-specific env loading ---
+# For staging: create application-stage.yaml with:
+#   spring:
+#     config:
+#       import:
+#         - optional:file:.env.stage[.properties]
+#         - optional:configserver:http://localhost:8079
+#
+# For production: create application-prod.yaml with:
+#   spring:
+#     config:
+#       import:
+#         - optional:file:.env.prod[.properties]
+#         - optional:configserver:http://localhost:8079
+#
+# Activate with: --spring.profiles.active=stage  OR  --spring.profiles.active=prod
